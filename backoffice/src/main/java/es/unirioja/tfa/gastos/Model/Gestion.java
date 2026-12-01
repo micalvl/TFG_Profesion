@@ -17,9 +17,9 @@ public class Gestion {
     private String nombre;
 
     @Column(name = "limite_gasto")
-    private Double limiteGasto;
+    private BigDecimal limiteGasto;
 
-    private Double aviso;
+    private int aviso;
 
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)
@@ -37,7 +37,7 @@ public class Gestion {
     public Gestion() {
     }
 
-    public Gestion(String nombre, Double limiteGasto, Double aviso, Usuario usuario) {
+    public Gestion(String nombre, BigDecimal limiteGasto, int aviso, Usuario usuario) {
         this.nombre = nombre;
         this.limiteGasto = limiteGasto;
         this.aviso = aviso;
@@ -64,7 +64,7 @@ public class Gestion {
         return limiteGasto;
     }
 
-    public void setLimiteGasto(Double limiteGasto) {
+    public void setLimiteGasto(BigDecimal limiteGasto) {
         this.limiteGasto = limiteGasto;
     }
 
@@ -72,7 +72,7 @@ public class Gestion {
         return aviso;
     }
 
-    public void setAviso(Double aviso) {
+    public void setAviso(int aviso) {
         this.aviso = aviso;
     }
 

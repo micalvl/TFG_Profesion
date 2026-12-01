@@ -8,28 +8,22 @@ import java.time.LocalDate;
 @MappedSuperclass
 public abstract class Movimiento {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "gestion_id", nullable = false)
-    private Gestion gestion;
-
-    @ManyToOne
-    @JoinColumn(name = "categoria_id")
-    private Categoria categoria;
-
+    @Column(nullable = false)
     private LocalDate fecha;
+
+    @Column(nullable = false, length = 100)
     private String concepto;
+
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal cantidad;
 
     public Movimiento() {
     }
 
-    public Movimiento(Gestion gestion, Categoria categoria, LocalDate fecha, String concepto, BigDecimal cantidad) {
-        this.gestion = gestion;
-        this.categoria = categoria;
+    public Movimiento(LocalDate fecha, String concepto, BigDecimal cantidad) {
         this.fecha = fecha;
         this.concepto = concepto;
         this.cantidad = cantidad;
@@ -41,22 +35,6 @@ public abstract class Movimiento {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public Gestion getGestion() {
-        return gestion;
-    }
-
-    public void setGestion(Gestion gestion) {
-        this.gestion = gestion;
-    }
-
-    public Categoria getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(Categoria categoria) {
-        this.categoria = categoria;
     }
 
     public LocalDate getFecha() {

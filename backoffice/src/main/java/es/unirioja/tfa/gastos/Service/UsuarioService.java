@@ -1,8 +1,8 @@
 package es.unirioja.tfa.gastos.Service;
 
-import es.unirioja.tfa.gastos.dto.UsuarioDTO;
-import es.unirioja.tfa.gastos.modelo.Usuario;
-import es.unirioja.tfa.gastos.repositorio.UsuarioRepository;
+import es.unirioja.tfa.gastos.DTO.UsuarioDTO;
+import es.unirioja.tfa.gastos.Model.Usuario;
+import es.unirioja.tfa.gastos.Repository.UsuarioRepository;
 import java.math.BigDecimal;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

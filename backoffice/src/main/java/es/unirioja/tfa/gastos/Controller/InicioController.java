@@ -1,4 +1,4 @@
-package es.unirioja.tfa.gastos.controlador;
+package es.unirioja.tfa.gastos.Controller;
 
 import es.unirioja.tfa.gastos.Model.Usuario;
 import es.unirioja.tfa.gastos.Service.ResumenService;

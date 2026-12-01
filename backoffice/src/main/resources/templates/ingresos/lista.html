@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/plantilla :: head('Ingresos')}"></head>
+<body>
+<header th:replace="~{fragmentos/plantilla :: cabecera}"></header>
+
+<main class="contenedor">
+    <div th:replace="~{fragmentos/plantilla :: mensajes}"></div>
+
+    <div class="titulo-seccion">
+        <h1>Ingresos</h1>
+        <a th:href="@{/ingresos/nuevo}" class="boton">+ Añadir ingreso</a>
+    </div>
+    <p class="ayuda">Los ingresos se suman a tu saldo total y quedan sin asignar hasta que los repartas en gestiones.</p>
+
+    <p th:if="${#lists.isEmpty(ingresos)}" class="vacio">Todavía no has registrado ingresos.</p>
+
+    <table th:unless="${#lists.isEmpty(ingresos)}" class="tabla">
+        <thead>
+        <tr><th>Fecha</th><th>Concepto</th><th class="num">Cantidad</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="i : ${ingresos}">
+            <td th:text="${#temporals.format(i.fecha, 'dd/MM/yyyy')}"></td>
+            <td th:text="${i.concepto}"></td>
+            <td class="num" th:text="${@fmt.euros(i.cantidad)}"></td>
+            <td><div class="acciones-fila">
+                <a th:href="@{/ingresos/{id}/editar(id=${i.id})}">Editar</a>
+                <form th:action="@{/ingresos/{id}/eliminar(id=${i.id})}" method="post">
+                    <button type="submit" class="enlace enlace--peligro">Eliminar</button>
+                </form>
+            </div></td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr><th colspan="2">Total</th><th class="num" th:text="${@fmt.euros(total)}"></th><th></th></tr>
+        </tfoot>
+    </table>
+</main>
+</body>
+</html>
