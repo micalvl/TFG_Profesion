@@ -22,12 +22,12 @@ public abstract class Movimiento {
 
     private LocalDate fecha;
     private String concepto;
-    private Double cantidad;
+    private BigDecimal cantidad;
 
     public Movimiento() {
     }
 
-    public Movimiento(Gestion gestion, Categoria categoria, LocalDate fecha, String concepto, Double cantidad) {
+    public Movimiento(Gestion gestion, Categoria categoria, LocalDate fecha, String concepto, BigDecimal cantidad) {
         this.gestion = gestion;
         this.categoria = categoria;
         this.fecha = fecha;
@@ -79,7 +79,7 @@ public abstract class Movimiento {
         return cantidad;
     }
 
-    public void setCantidad(Double cantidad) {
+    public void setCantidad(BigDecimal cantidad) {
         this.cantidad = cantidad;
     }
 }

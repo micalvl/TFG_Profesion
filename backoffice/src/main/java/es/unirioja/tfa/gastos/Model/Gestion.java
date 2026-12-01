@@ -68,7 +68,7 @@ public class Gestion {
         this.limiteGasto = limiteGasto;
     }
 
-    public Integer getAviso() {
+    public int getAviso() {
         return aviso;
     }
 
