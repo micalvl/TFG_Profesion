@@ -54,7 +54,7 @@ public class GestionService {
         }
         comprobarReparto(usuario, null, dto.getLimiteGasto());
 
-        return gestionRepository.save(new Gestion(usuario, nombre, dto.getLimiteGasto(), dto.getAviso()));
+        return gestionRepository.save(new Gestion(nombre, dto.getLimiteGasto(), dto.getAviso(), usuario));
     }
 
     @Transactional
