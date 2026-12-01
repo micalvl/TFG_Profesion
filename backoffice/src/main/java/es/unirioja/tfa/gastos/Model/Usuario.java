@@ -1,4 +1,4 @@
-package Model;
+package es.unirioja.tfa.gastos.Model;
 
 import jakarta.persistence.*;
 import java.util.ArrayList;
