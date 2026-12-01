@@ -1,86 +1,52 @@
 package es.unirioja.tfa.gastos.Model;
 
-import jakarta.persistence.*;
-import java.util.ArrayList;
-import java.util.List;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import java.math.BigDecimal;
 
+/**
+ * Raíz del modelo. El saldo inicial es el dinero total de partida; el saldo
+ * actual NO se guarda, se calcula: saldoInicial + ingresos - gastos.
+ * (La contraseña se añadirá cuando se implemente el login.)
+ */
 @Entity
-@Table(name = "usuario")
 public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, length = 60)
     private String nombre;
 
-    @Column(unique = true, nullable = false)
+    @Column(nullable = false, unique = true, length = 100)
     private String email;
 
-    @Column(name = "password_hash", nullable = false)
-    private String passwordHash;
+    @Column(name = "saldo_inicial", nullable = false, precision = 12, scale = 2)
+    private BigDecimal saldoInicial = BigDecimal.ZERO;
 
-    @Column(name = "saldo_total")
-    private Double saldoTotal;
-
-    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Gestion> gestiones = new ArrayList<>();
-
-    public Usuario() {
+    protected Usuario() {
+        // Constructor vacío exigido por JPA
     }
 
-    public Usuario(String nombre, String email, String passwordHash, Double saldoTotal) {
+    public Usuario(String nombre, String email, BigDecimal saldoInicial) {
         this.nombre = nombre;
         this.email = email;
-        this.passwordHash = passwordHash;
-        this.saldoTotal = saldoTotal;
+        this.saldoInicial = saldoInicial;
     }
 
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
 
-    public String getNombre() {
-        return nombre;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPasswordHash() {
-        return passwordHash;
-    }
-
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
-    }
-
-    public Double getSaldoTotal() {
-        return saldoTotal;
-    }
-
-    public void setSaldoTotal(Double saldoTotal) {
-        this.saldoTotal = saldoTotal;
-    }
-
-    public List<Gestion> getGestiones() {
-        return gestiones;
-    }
-
-    public void setGestiones(List<Gestion> gestiones) {
-        this.gestiones = gestiones;
-    }
+    public BigDecimal getSaldoInicial() { return saldoInicial; }
+    public void setSaldoInicial(BigDecimal saldoInicial) { this.saldoInicial = saldoInicial; }
 }

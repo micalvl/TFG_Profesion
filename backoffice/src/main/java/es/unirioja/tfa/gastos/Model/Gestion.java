@@ -1,6 +1,8 @@
 package es.unirioja.tfa.gastos.Model;
 
 import jakarta.persistence.*;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -58,7 +60,7 @@ public class Gestion {
         this.nombre = nombre;
     }
 
-    public Double getLimiteGasto() {
+    public BigDecimal getLimiteGasto() {
         return limiteGasto;
     }
 
@@ -66,7 +68,7 @@ public class Gestion {
         this.limiteGasto = limiteGasto;
     }
 
-    public Double getAviso() {
+    public Integer getAviso() {
         return aviso;
     }
 

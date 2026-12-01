@@ -1,6 +1,8 @@
 package es.unirioja.tfa.gastos.Model;
 
 import jakarta.persistence.*;
+
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @MappedSuperclass
@@ -73,7 +75,7 @@ public abstract class Movimiento {
         this.concepto = concepto;
     }
 
-    public Double getCantidad() {
+    public BigDecimal getCantidad() {
         return cantidad;
     }
 
