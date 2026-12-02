@@ -1,5 +1,6 @@
 package es.unirioja.tfa.gastos.Service;
 
+import es.unirioja.tfa.gastos.config.Formato;
 import es.unirioja.tfa.gastos.DTO.ResumenGestionDTO;
 import es.unirioja.tfa.gastos.DTO.ResumenUsuarioDTO;
 import es.unirioja.tfa.gastos.Model.EstadoGestion;
@@ -96,6 +97,18 @@ public class ResumenService {
     }
 
     /** Suma de lo que cada gestión tiene pendiente de gastar (nunca negativo). */
+    public void comprobarRetirada(Usuario usuario, BigDecimal cantidad) {
+        if (cantidad.signum() <= 0) {
+            return; // no se retira dinero (se mantiene o aumenta): siempre se puede
+        }
+        BigDecimal libre = dineroSinAsignar(usuario, null).max(BigDecimal.ZERO);
+        if (cantidad.compareTo(libre) > 0) {
+            throw new ReglaNegocioException("No se puede: quitarías " + Formato.formatearEuros(cantidad)
+                    + ", pero solo hay " + Formato.formatearEuros(libre) + " sin asignar; el resto ya está "
+                    + "repartido en gestiones. Reduce antes el límite de alguna gestión.");
+        }
+    }
+
     private BigDecimal dineroReservado(Usuario usuario, Long excluirGestionId) {
         return resumenesGestiones(usuario).stream()
                 .filter(r -> !r.gestionId().equals(excluirGestionId))

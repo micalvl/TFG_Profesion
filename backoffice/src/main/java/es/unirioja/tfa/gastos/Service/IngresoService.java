@@ -4,6 +4,7 @@ import es.unirioja.tfa.gastos.DTO.IngresoDTO;
 import es.unirioja.tfa.gastos.Model.Ingreso;
 import es.unirioja.tfa.gastos.Model.Usuario;
 import es.unirioja.tfa.gastos.Repository.IngresoRepository;
+import es.unirioja.tfa.gastos.Service.IngresoService;
 import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -15,10 +16,12 @@ public class IngresoService {
 
     private final IngresoRepository ingresoRepository;
     private final UsuarioService usuarioService;
+    private final ResumenService resumenService;
 
-    public IngresoService(IngresoRepository ingresoRepository, UsuarioService usuarioService) {
+    public IngresoService(IngresoRepository ingresoRepository, UsuarioService usuarioService, ResumenService resumenService) {
         this.ingresoRepository = ingresoRepository;
         this.usuarioService = usuarioService;
+        this.resumenService = resumenService;
     }
 
     public List<Ingreso> listar() {
@@ -40,15 +43,20 @@ public class IngresoService {
     @Transactional
     public Ingreso actualizar(Long id, IngresoDTO dto) {
         Ingreso ingreso = obtener(id);
+        BigDecimal nuevaCantidad = validarCantidad(dto.getCantidad());
+        resumenService.comprobarRetirada(ingreso.getUsuario(), ingreso.getCantidad().subtract(nuevaCantidad));
+
         ingreso.setFecha(dto.getFecha());
         ingreso.setConcepto(dto.getConcepto().trim());
-        ingreso.setCantidad(validarCantidad(dto.getCantidad()));
+        ingreso.setCantidad(nuevaCantidad);
         return ingreso;
     }
 
     @Transactional
     public void eliminar(Long id) {
-        ingresoRepository.delete(obtener(id));
+        Ingreso ingreso = obtener(id);
+        resumenService.comprobarRetirada(ingreso.getUsuario(), ingreso.getCantidad());
+        ingresoRepository.delete(ingreso);
     }
 
     private BigDecimal validarCantidad(BigDecimal cantidad) {

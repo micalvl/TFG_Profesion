@@ -87,8 +87,12 @@ public class IngresoController {
 
     @PostMapping("/{id}/eliminar")
     public String eliminar(@PathVariable Long id, RedirectAttributes redirect) {
-        ingresoService.eliminar(id);
-        redirect.addFlashAttribute("ok", "Ingreso eliminado");
+        try {
+            ingresoService.eliminar(id);
+            redirect.addFlashAttribute("ok", "Ingreso eliminado");
+        } catch (ReglaNegocioException e) {
+            redirect.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/ingresos";
     }
 }

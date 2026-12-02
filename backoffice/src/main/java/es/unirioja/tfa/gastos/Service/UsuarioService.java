@@ -12,9 +12,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
+    private final ResumenService resumenService;
 
-    public UsuarioService(UsuarioRepository usuarioRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository, ResumenService resumenService) {
         this.usuarioRepository = usuarioRepository;
+        this.resumenService = resumenService;
     }
 
     /**
@@ -41,12 +43,11 @@ public class UsuarioService {
         Usuario usuario = usuarioActual();
         String email = dto.getEmail().trim().toLowerCase();
 
-        usuarioRepository.findByEmail(email)
-                .filter(otro -> !otro.getId().equals(usuario.getId()))
-                .ifPresent(otro -> {
+        usuarioRepository.findByEmail(email).filter(otro -> !otro.getId().equals(usuario.getId())).ifPresent(otro -> {
                     throw new ReglaNegocioException("Ya existe otro usuario con ese email");
                 });
 
+        resumenService.comprobarRetirada(usuario, usuario.getSaldoInicial().subtract(dto.getSaldoInicial()));
         usuario.setNombre(dto.getNombre().trim());
         usuario.setEmail(email);
         usuario.setSaldoInicial(dto.getSaldoInicial());
