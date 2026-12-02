@@ -10,7 +10,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
 
-/** Datos del formulario de un ingreso. */
 public class IngresoDTO {
 
     @NotNull(message = "La fecha es obligatoria")
@@ -26,7 +25,7 @@ public class IngresoDTO {
     @Digits(integer = 10, fraction = 2, message = "Como máximo 2 decimales")
     private BigDecimal cantidad;
 
-    public static IngresoDTO desde(Ingreso i) {
+    public static IngresoDTO from(Ingreso i) {
         IngresoDTO dto = new IngresoDTO();
         dto.setFecha(i.getFecha());
         dto.setConcepto(i.getConcepto());

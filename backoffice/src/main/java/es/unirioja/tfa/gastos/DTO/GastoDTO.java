@@ -32,7 +32,7 @@ public class GastoDTO {
     @Digits(integer = 10, fraction = 2, message = "Como máximo 2 decimales")
     private BigDecimal cantidad;
 
-    public static GastoDTO desde(Gasto g) {
+    public static GastoDTO from(Gasto g) {
         GastoDTO dto = new GastoDTO();
         dto.setCategoriaId(g.getCategoria() != null ? g.getCategoria().getId() : null);
         dto.setFecha(g.getFecha());

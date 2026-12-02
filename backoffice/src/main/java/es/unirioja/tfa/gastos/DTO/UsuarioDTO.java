@@ -26,7 +26,7 @@ public class UsuarioDTO {
     @Digits(integer = 10, fraction = 2, message = "Como máximo 2 decimales")
     private BigDecimal saldoInicial;
 
-    public static UsuarioDTO desde(Usuario u) {
+    public static UsuarioDTO from(Usuario u) {
         UsuarioDTO dto = new UsuarioDTO();
         dto.setNombre(u.getNombre());
         dto.setEmail(u.getEmail());

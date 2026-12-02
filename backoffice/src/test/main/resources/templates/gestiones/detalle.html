@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/plantilla :: head(${gestion.nombre})}"></head>
+<body>
+<header th:replace="~{fragmentos/plantilla :: cabecera}"></header>
+
+<main class="contenedor">
+    <div th:replace="~{fragmentos/plantilla :: mensajes}"></div>
+
+    <div class="titulo-seccion">
+        <h1 th:text="${gestion.nombre}">Gestión</h1>
+        <div class="acciones">
+            <a th:href="@{/gestiones/{id}/editar(id=${gestion.id})}" class="boton boton--secundario">Editar</a>
+            <a th:href="@{/gestiones/{id}/eliminar(id=${gestion.id})}" class="boton boton--peligro">Eliminar</a>
+        </div>
+    </div>
+
+    <!-- Resumen de la gestión -->
+    <section class="panel">
+        <p th:if="${resumen.mensaje}" class="alerta"
+           th:classappend="${resumen.estado.name() == 'SUPERADO'} ? 'alerta--error' : 'alerta--aviso'"
+           th:text="${resumen.mensaje}"></p>
+
+        <div class="cifras">
+            <div><span class="tarjeta__etiqueta">Límite</span><strong th:text="${@fmt.euros(resumen.limite)}"></strong></div>
+            <div><span class="tarjeta__etiqueta">Gastado</span><strong th:text="${@fmt.euros(resumen.gastado)}"></strong></div>
+            <div><span class="tarjeta__etiqueta">Restante</span>
+                <strong th:text="${@fmt.euros(resumen.restante)}"
+                        th:classappend="${resumen.restante.signum() < 0} ? 'texto-error'"></strong></div>
+            <div><span class="tarjeta__etiqueta">Usado</span><strong th:text="${@fmt.porcentaje(resumen.porcentaje)}"></strong></div>
+        </div>
+        <div th:replace="~{fragmentos/plantilla :: barra(${resumen})}"></div>
+        <p class="ayuda" th:text="'Aviso configurado al ' + ${resumen.aviso} + ' % del límite'"></p>
+    </section>
+
+    <div class="dos-columnas">
+        <!-- Gastos -->
+        <section>
+            <div class="titulo-seccion">
+                <h2>Gastos</h2>
+                <a th:href="@{/gestiones/{id}/gastos/nuevo(id=${gestion.id})}" class="boton">+ Añadir gasto</a>
+            </div>
+
+            <!-- Filtro por categoría: formulario GET normal, sin JavaScript -->
+            <form th:action="@{/gestiones/{id}(id=${gestion.id})}" method="get" class="filtro"
+                  th:unless="${#lists.isEmpty(categorias)}">
+                <label for="filtro-categoria">Categoría</label>
+                <select id="filtro-categoria" name="categoria">
+                    <option value="">Todas</option>
+                    <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}"
+                            th:selected="${c.id == categoriaFiltro}"></option>
+                </select>
+                <button type="submit" class="boton boton--secundario">Filtrar</button>
+            </form>
+
+            <p th:if="${#lists.isEmpty(gastos)}" class="vacio">No hay gastos que mostrar.</p>
+
+            <table th:unless="${#lists.isEmpty(gastos)}" class="tabla">
+                <thead>
+                <tr><th>Fecha</th><th>Concepto</th><th>Categoría</th><th class="num">Cantidad</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="g : ${gastos}">
+                    <td th:text="${#temporals.format(g.fecha, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${g.concepto}"></td>
+                    <td th:text="${g.categoria != null} ? ${g.categoria.nombre} : '—'"></td>
+                    <td class="num" th:text="${@fmt.euros(g.cantidad)}"></td>
+                    <td><div class="acciones-fila">
+                        <a th:href="@{/gestiones/{gid}/gastos/{id}/editar(gid=${gestion.id}, id=${g.id})}">Editar</a>
+                        <form th:action="@{/gestiones/{gid}/gastos/{id}/eliminar(gid=${gestion.id}, id=${g.id})}" method="post">
+                            <button type="submit" class="enlace enlace--peligro">Eliminar</button>
+                        </form>
+                    </div></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Categorías -->
+        <section id="categorias">
+            <h2>Categorías</h2>
+            <p th:if="${#lists.isEmpty(categorias)}" class="vacio">Sin categorías todavía.</p>
+
+            <ul class="lista-categorias">
+                <li th:each="c : ${categorias}">
+                    <form th:action="@{/gestiones/{gid}/categorias/{id}(gid=${gestion.id}, id=${c.id})}" method="post" class="en-linea">
+                        <input type="text" name="nombre" th:value="${c.nombre}" maxlength="50" required
+                               th:attr="aria-label='Nombre de ' + ${c.nombre}">
+                        <button type="submit" class="enlace">Renombrar</button>
+                    </form>
+                    <form th:action="@{/gestiones/{gid}/categorias/{id}/eliminar(gid=${gestion.id}, id=${c.id})}" method="post">
+                        <button type="submit" class="enlace enlace--peligro">Eliminar</button>
+                    </form>
+                </li>
+            </ul>
+
+            <form th:action="@{/gestiones/{id}/categorias(id=${gestion.id})}" th:object="${nuevaCategoria}"
+                  method="post" class="en-linea">
+                <input type="text" th:field="*{nombre}" maxlength="50" placeholder="Nueva categoría (ej.: Comida)" required
+                       aria-label="Nueva categoría">
+                <button type="submit" class="boton">Añadir</button>
+            </form>
+        </section>
+    </div>
+
+    <p><a th:href="@{/}">← Volver al inicio</a></p>
+</main>
+</body>
+</html>

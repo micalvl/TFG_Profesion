@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/plantilla :: head('Inicio')}"></head>
+<body>
+<header th:replace="~{fragmentos/plantilla :: cabecera}"></header>
+
+<main class="contenedor">
+    <div th:replace="~{fragmentos/plantilla :: mensajes}"></div>
+
+    <h1 th:text="'Hola, ' + ${usuario.nombre}">Hola</h1>
+
+    <!-- Balance general -->
+    <section class="tarjetas">
+        <div class="tarjeta tarjeta--destacada">
+            <span class="tarjeta__etiqueta">Saldo actual</span>
+            <span class="tarjeta__valor" th:text="${@fmt.euros(resumen.saldoActual)}">0,00 €</span>
+            <span class="tarjeta__nota"
+                  th:text="${@fmt.euros(resumen.saldoInicial)} + ' inicial + ' + ${@fmt.euros(resumen.totalIngresos)} + ' ingresos − ' + ${@fmt.euros(resumen.totalGastos)} + ' gastos'"></span>
+        </div>
+        <div class="tarjeta">
+            <span class="tarjeta__etiqueta">Reservado en gestiones</span>
+            <span class="tarjeta__valor" th:text="${@fmt.euros(resumen.asignado)}">0,00 €</span>
+            <span class="tarjeta__nota">Lo que les queda por gastar a tus gestiones</span>
+        </div>
+        <div class="tarjeta" th:classappend="${resumen.sinAsignar.signum() < 0} ? 'tarjeta--negativa'">
+            <span class="tarjeta__etiqueta">Sin asignar</span>
+            <span class="tarjeta__valor" th:text="${@fmt.euros(resumen.sinAsignar)}">0,00 €</span>
+            <span class="tarjeta__nota" th:if="${resumen.sinAsignar.signum() >= 0}">Disponible para nuevas gestiones</span>
+            <span class="tarjeta__nota" th:if="${resumen.sinAsignar.signum() < 0}">
+                Tus gestiones reservan más dinero del que tienes. Añade un ingreso o reduce algún límite.
+            </span>
+        </div>
+    </section>
+
+    <!-- Gestiones -->
+    <section>
+        <div class="titulo-seccion">
+            <h2>Mis gestiones</h2>
+            <a th:href="@{/gestiones/nueva}" class="boton">+ Nueva gestión</a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(gestiones)}" class="vacio">
+            <p>Todavía no tienes ninguna gestión.</p>
+            <p th:if="${resumen.saldoActual.signum() <= 0}">
+                Empieza indicando tu saldo inicial en <a th:href="@{/cuenta}">Mi cuenta</a>
+                o añadiendo un <a th:href="@{/ingresos/nuevo}">ingreso</a>; después reparte ese dinero en gestiones.
+            </p>
+        </div>
+
+        <div class="rejilla">
+            <a th:each="g : ${gestiones}" th:href="@{/gestiones/{id}(id=${g.gestionId})}" class="gestion">
+                <div class="gestion__cabecera">
+                    <strong th:text="${g.nombre}">Casa</strong>
+                    <span class="etiqueta" th:classappend="'etiqueta--' + ${#strings.toLowerCase(g.estado)}"
+                          th:text="${@fmt.porcentaje(g.porcentaje)}">0 %</span>
+                </div>
+                <div th:replace="~{fragmentos/plantilla :: barra(${g})}"></div>
+                <div class="gestion__cifras">
+                    <span th:text="${@fmt.euros(g.gastado)} + ' de ' + ${@fmt.euros(g.limite)}"></span>
+                    <span th:if="${g.restante.signum() >= 0}" th:text="'Quedan ' + ${@fmt.euros(g.restante)}"></span>
+                    <span th:if="${g.restante.signum() < 0}" class="texto-error"
+                          th:text="'Excedido en ' + ${@fmt.euros(g.restante.negate())}"></span>
+                </div>
+            </a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

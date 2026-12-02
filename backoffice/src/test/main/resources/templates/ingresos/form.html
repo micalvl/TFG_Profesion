@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/plantilla :: head(${ingresoId == null} ? 'Nuevo ingreso' : 'Editar ingreso')}"></head>
+<body>
+<header th:replace="~{fragmentos/plantilla :: cabecera}"></header>
+
+<main class="contenedor contenedor--estrecho">
+    <h1 th:text="${ingresoId == null} ? 'Nuevo ingreso' : 'Editar ingreso'">Nuevo ingreso</h1>
+
+    <form th:action="${ingresoId == null} ? @{/ingresos} : @{/ingresos/{id}(id=${ingresoId})}"
+          th:object="${ingreso}" method="post" class="formulario">
+
+        <div th:if="${#fields.hasGlobalErrors()}" class="alerta alerta--error">
+            <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+        </div>
+
+        <label for="fecha">Fecha</label>
+        <input id="fecha" type="date" th:field="*{fecha}" required>
+        <span class="error-campo" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></span>
+
+        <label for="concepto">Concepto</label>
+        <input id="concepto" type="text" th:field="*{concepto}" maxlength="100" placeholder="Ej.: Nómina de noviembre" required>
+        <span class="error-campo" th:if="${#fields.hasErrors('concepto')}" th:errors="*{concepto}"></span>
+
+        <label for="cantidad">Cantidad (€)</label>
+        <input id="cantidad" type="number" step="0.01" min="0.01" th:field="*{cantidad}" required>
+        <span class="error-campo" th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></span>
+
+        <div class="acciones">
+            <button type="submit" class="boton">Guardar</button>
+            <a th:href="@{/ingresos}" class="boton boton--secundario">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

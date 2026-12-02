@@ -62,7 +62,7 @@ public class IngresoController {
 
     @GetMapping("/{id}/editar")
     public String editar(@PathVariable Long id, Model model) {
-        model.addAttribute("ingreso", IngresoDTO.desde(ingresoService.obtener(id)));
+        model.addAttribute("ingreso", IngresoDTO.from(ingresoService.obtener(id)));
         model.addAttribute("ingresoId", id);
         return "ingresos/form";
     }

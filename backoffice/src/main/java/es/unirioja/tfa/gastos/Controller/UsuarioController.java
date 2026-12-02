@@ -26,7 +26,7 @@ public class UsuarioController {
 
     @GetMapping
     public String ver(Model model) {
-        model.addAttribute("usuario", UsuarioDTO.desde(usuarioService.usuarioActual()));
+        model.addAttribute("usuario", UsuarioDTO.from(usuarioService.usuarioActual()));
         return "cuenta";
     }
 

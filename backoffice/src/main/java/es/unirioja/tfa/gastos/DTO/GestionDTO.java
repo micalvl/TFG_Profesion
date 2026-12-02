@@ -27,7 +27,7 @@ public class GestionDTO {
     @Max(value = 100, message = "Entre 1 y 100")
     private Integer aviso = 80;
 
-    public static GestionDTO desde(Gestion g) {
+    public static GestionDTO from(Gestion g) {
         GestionDTO dto = new GestionDTO();
         dto.setNombre(g.getNombre());
         dto.setLimiteGasto(g.getLimiteGasto());

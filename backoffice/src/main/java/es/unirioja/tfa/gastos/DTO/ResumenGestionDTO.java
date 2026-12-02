@@ -29,8 +29,7 @@ public record ResumenGestionDTO(
     public String getMensaje() {
         return switch (estado) {
             case NORMAL -> null;
-            case AVISO -> "Atención: has gastado el " + Formato.formatearPorcentaje(porcentaje)
-                    + " del límite (aviso al " + aviso + " %).";
+            case AVISO -> "Atención: has gastado el " + Formato.formatearPorcentaje(porcentaje) + " del límite (aviso al " + aviso + " %).";
             case SUPERADO -> "Has superado el límite de esta gestión.";
         };
     }

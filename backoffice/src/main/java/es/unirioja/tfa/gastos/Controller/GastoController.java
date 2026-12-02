@@ -62,7 +62,7 @@ public class GastoController {
 
     @GetMapping("/{gastoId}/editar")
     public String editar(@PathVariable Long gestionId, @PathVariable Long gastoId, Model model) {
-        model.addAttribute("gasto", GastoDTO.desde(gastoService.obtener(gestionId, gastoId)));
+        model.addAttribute("gasto", GastoDTO.from(gastoService.obtener(gestionId, gastoId)));
         return formulario(gestionId, gastoId, model);
     }
 

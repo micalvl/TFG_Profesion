@@ -86,7 +86,7 @@ public class GestionController {
 
     @GetMapping("/{id}/editar")
     public String editar(@PathVariable Long id, Model model) {
-        model.addAttribute("gestion", GestionDTO.desde(gestionService.obtener(id)));
+        model.addAttribute("gestion", GestionDTO.from(gestionService.obtener(id)));
         return formulario(id, model);
     }
 

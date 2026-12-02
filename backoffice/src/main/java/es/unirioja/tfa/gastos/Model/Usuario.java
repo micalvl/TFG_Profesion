@@ -12,6 +12,7 @@ import java.math.BigDecimal;
  * actual NO se guarda, se calcula: saldoInicial + ingresos - gastos.
  * (La contraseña se añadirá cuando se implemente el login.)
  */
+
 @Entity
 public class Usuario {
 
@@ -29,7 +30,6 @@ public class Usuario {
     private BigDecimal saldoInicial = BigDecimal.ZERO;
 
     protected Usuario() {
-        // Constructor vacío exigido por JPA
     }
 
     public Usuario(String nombre, String email, BigDecimal saldoInicial) {

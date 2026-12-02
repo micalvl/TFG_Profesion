@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<!-- Fragmentos comunes que reutilizan todas las páginas -->
+
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' · Gestión de gastos'">Gestión de gastos</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+
+<body>
+
+<header th:fragment="cabecera" class="cabecera">
+    <div class="contenedor cabecera__fila">
+        <a th:href="@{/}" class="marca">Gestión de gastos</a>
+        <nav class="menu">
+            <a th:href="@{/}">Inicio</a>
+            <a th:href="@{/ingresos}">Ingresos</a>
+            <a th:href="@{/cuenta}">Mi cuenta</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Mensajes "flash" que llegan tras una redirección -->
+<div th:fragment="mensajes">
+    <p th:if="${ok}" class="alerta alerta--ok" th:text="${ok}"></p>
+    <p th:if="${aviso}" class="alerta alerta--aviso" th:text="${aviso}"></p>
+    <p th:if="${error}" class="alerta alerta--error" th:text="${error}"></p>
+</div>
+
+<!-- Barra de progreso de una gestión, coloreada según su estado (sin JavaScript) -->
+<div th:fragment="barra(r)" class="barra" th:classappend="'barra--' + ${#strings.toLowerCase(r.estado)}">
+    <div class="barra__relleno" th:style="'width:' + ${r.porcentajeBarra} + '%'"></div>
+</div>
+
+</body>
+</html>

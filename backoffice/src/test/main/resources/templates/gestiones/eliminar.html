@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/plantilla :: head('Eliminar gestión')}"></head>
+<body>
+<header th:replace="~{fragmentos/plantilla :: cabecera}"></header>
+
+<main class="contenedor contenedor--estrecho">
+    <h1>Eliminar gestión</h1>
+    <div class="alerta alerta--error">
+        <p>
+            Vas a eliminar <strong th:text="${gestion.nombre}"></strong> junto con sus
+            <strong th:text="${numGastos}"></strong> gastos
+            (<span th:text="${@fmt.euros(resumen.gastado)}"></span>) y todas sus categorías.
+        </p>
+        <p>Esta acción no se puede deshacer.</p>
+    </div>
+
+    <form th:action="@{/gestiones/{id}/eliminar(id=${gestion.id})}" method="post" class="acciones">
+        <button type="submit" class="boton boton--peligro">Sí, eliminar</button>
+        <a th:href="@{/gestiones/{id}(id=${gestion.id})}" class="boton boton--secundario">Cancelar</a>
+    </form>
+</main>
+</body>
+</html>
