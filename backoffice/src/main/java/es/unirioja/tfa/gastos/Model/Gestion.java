@@ -31,9 +31,6 @@ public class Gestion {
     @OneToMany(mappedBy = "gestion", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Gasto> gastos = new ArrayList<>();
 
-    @OneToMany(mappedBy = "gestion", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Ingreso> ingresos = new ArrayList<>();
-
     public Gestion() {
     }
 
@@ -100,11 +97,4 @@ public class Gestion {
         this.gastos = gastos;
     }
 
-    public List<Ingreso> getIngresos() {
-        return ingresos;
-    }
-
-    public void setIngresos(List<Ingreso> ingresos) {
-        this.ingresos = ingresos;
-    }
 }

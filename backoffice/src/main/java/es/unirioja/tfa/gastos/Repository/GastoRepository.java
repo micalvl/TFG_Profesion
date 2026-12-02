@@ -3,6 +3,8 @@ package es.unirioja.tfa.gastos.Repository;
 import es.unirioja.tfa.gastos.Model.Gasto;
 import java.math.BigDecimal;
 import java.util.List;
+
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -10,9 +12,10 @@ import org.springframework.data.repository.query.Param;
 
 public interface GastoRepository extends JpaRepository<Gasto, Long> {
 
+    @EntityGraph(attributePaths = "categoria")
     List<Gasto> findByGestionIdOrderByFechaDescIdDesc(Long gestionId);
 
-    /** Listado filtrado por categoría. */
+    @EntityGraph(attributePaths = "categoria")
     List<Gasto> findByGestionIdAndCategoriaIdOrderByFechaDescIdDesc(Long gestionId, Long categoriaId);
 
     /** Total gastado en una gestión (0 si no hay gastos). */
