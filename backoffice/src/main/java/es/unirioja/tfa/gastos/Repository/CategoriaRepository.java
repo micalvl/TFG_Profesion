@@ -15,9 +15,9 @@ public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
     Optional<Categoria> findByIdAndGestionId(Long id, Long gestionId);
 
     /** Para detectar nombres repetidos dentro de la misma gestión. */
-    boolean existsByGestionIdAndNombreIgnoreCase(Long gestionId, String nombre);
+    boolean existsByGestionIdAndNombre(Long gestionId, String nombre);
 
-    boolean existsByGestionIdAndNombreIgnoreCaseAndIdNot(Long gestionId, String nombre, Long id);
+    boolean existsByGestionIdAndNombreAndIdNot(Long gestionId, String nombre, Long id);
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("delete from Categoria c where c.gestion.id = :gestionId")

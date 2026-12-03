@@ -43,11 +43,9 @@ public class ResumenService {
     }
 
     /**
-     * Cálculo puro (sin BD) del resumen de una gestión. Es estático para poder
-     * probarlo fácilmente con tests unitarios.
+     * Cálculo puro (sin BD) del resumen de una gestión.
      */
-    public static ResumenGestionDTO calcular(Long gestionId, String nombre,
-                                             BigDecimal limite, int aviso, BigDecimal gastado) {
+    public static ResumenGestionDTO calcular(Long gestionId, String nombre, BigDecimal limite, int aviso, BigDecimal gastado) {
         BigDecimal restante = limite.subtract(gastado);
         BigDecimal porcentaje = gastado.multiply(CIEN).divide(limite, 1, RoundingMode.HALF_UP);
 
@@ -55,8 +53,6 @@ public class ResumenService {
         if (gastado.compareTo(limite) >= 0) {
             estado = EstadoGestion.SUPERADO;
         } else if (gastado.multiply(CIEN).compareTo(limite.multiply(BigDecimal.valueOf(aviso))) >= 0) {
-            // Se compara gastado*100 >= limite*aviso (sin redondear) para que
-            // un 79,96 % no dispare un aviso del 80 % por culpa del redondeo
             estado = EstadoGestion.AVISO;
         } else {
             estado = EstadoGestion.NORMAL;
@@ -70,9 +66,7 @@ public class ResumenService {
     }
 
     public List<ResumenGestionDTO> resumenesGestiones(Usuario usuario) {
-        return gestionRepository.findByUsuarioIdOrderByNombreAsc(usuario.getId()).stream()
-                .map(this::resumenGestion)
-                .toList();
+        return gestionRepository.findByUsuarioIdOrderByNombreAsc(usuario.getId()).stream().map(this::resumenGestion).toList();
     }
 
     public ResumenUsuarioDTO resumenUsuario(Usuario usuario) {
@@ -80,14 +74,11 @@ public class ResumenService {
         BigDecimal gastos = gastoRepository.sumarPorUsuario(usuario.getId());
         BigDecimal saldoActual = usuario.getSaldoInicial().add(ingresos).subtract(gastos);
         BigDecimal asignado = dineroReservado(usuario, null);
-        return new ResumenUsuarioDTO(usuario.getSaldoInicial(), ingresos, gastos,
-                saldoActual, asignado, saldoActual.subtract(asignado));
+        return new ResumenUsuarioDTO(usuario.getSaldoInicial(), ingresos, gastos, saldoActual, asignado, saldoActual.subtract(asignado));
     }
 
     /**
      * Dinero libre para asignar a una gestión.
-     *
-     * @param excluirGestionId gestión que se está editando (su reserva actual no cuenta), o null
      */
     public BigDecimal dineroSinAsignar(Usuario usuario, Long excluirGestionId) {
         BigDecimal ingresos = ingresoRepository.sumarPorUsuario(usuario.getId());
@@ -99,7 +90,7 @@ public class ResumenService {
     /** Suma de lo que cada gestión tiene pendiente de gastar (nunca negativo). */
     public void comprobarRetirada(Usuario usuario, BigDecimal cantidad) {
         if (cantidad.signum() <= 0) {
-            return; // no se retira dinero (se mantiene o aumenta): siempre se puede
+            return;
         }
         BigDecimal libre = dineroSinAsignar(usuario, null).max(BigDecimal.ZERO);
         if (cantidad.compareTo(libre) > 0) {
@@ -109,10 +100,8 @@ public class ResumenService {
         }
     }
 
+    /**Cuanto dinero que queda por gastar y esta reservado en las gestiones gestion**/
     private BigDecimal dineroReservado(Usuario usuario, Long excluirGestionId) {
-        return resumenesGestiones(usuario).stream()
-                .filter(r -> !r.gestionId().equals(excluirGestionId))
-                .map(r -> r.restante().max(BigDecimal.ZERO))
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        return resumenesGestiones(usuario).stream().filter(r -> !r.gestionId().equals(excluirGestionId)).map(r -> r.restante().max(BigDecimal.ZERO)).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 }

@@ -4,7 +4,6 @@ import es.unirioja.tfa.gastos.DTO.IngresoDTO;
 import es.unirioja.tfa.gastos.Model.Ingreso;
 import es.unirioja.tfa.gastos.Model.Usuario;
 import es.unirioja.tfa.gastos.Repository.IngresoRepository;
-import es.unirioja.tfa.gastos.Service.IngresoService;
 import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -29,8 +28,7 @@ public class IngresoService {
     }
 
     public Ingreso obtener(Long id) {
-        return ingresoRepository.findByIdAndUsuarioId(id, usuarioService.usuarioActual().getId())
-                .orElseThrow(() -> new RecursoNoEncontradoException("El ingreso no existe"));
+        return ingresoRepository.findByIdAndUsuarioId(id, usuarioService.usuarioActual().getId()).orElseThrow(() -> new RecursoNoEncontradoException("El ingreso no existe"));
     }
 
     @Transactional

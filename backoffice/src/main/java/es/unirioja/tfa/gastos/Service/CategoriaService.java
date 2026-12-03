@@ -17,9 +17,7 @@ public class CategoriaService {
     private final GastoRepository gastoRepository;
     private final GestionService gestionService;
 
-    public CategoriaService(CategoriaRepository categoriaRepository,
-                            GastoRepository gastoRepository,
-                            GestionService gestionService) {
+    public CategoriaService(CategoriaRepository categoriaRepository, GastoRepository gastoRepository, GestionService gestionService) {
         this.categoriaRepository = categoriaRepository;
         this.gastoRepository = gastoRepository;
         this.gestionService = gestionService;
@@ -34,7 +32,7 @@ public class CategoriaService {
     public Categoria crear(Long gestionId, CategoriaDTO dto) {
         Gestion gestion = gestionService.obtener(gestionId);
         String nombre = dto.getNombre().trim();
-        if (categoriaRepository.existsByGestionIdAndNombreIgnoreCase(gestion.getId(), nombre)) {
+        if (categoriaRepository.existsByGestionIdAndNombre(gestion.getId(), nombre)) {
             throw new ReglaNegocioException("Ya existe la categoría \"" + nombre + "\" en esta gestión");
         }
         return categoriaRepository.save(new Categoria(nombre, gestion));
@@ -44,7 +42,7 @@ public class CategoriaService {
     public Categoria renombrar(Long gestionId, Long categoriaId, CategoriaDTO dto) {
         Categoria categoria = obtener(gestionId, categoriaId);
         String nombre = dto.getNombre().trim();
-        if (categoriaRepository.existsByGestionIdAndNombreIgnoreCaseAndIdNot(gestionId, nombre, categoriaId)) {
+        if (categoriaRepository.existsByGestionIdAndNombreAndIdNot(gestionId, nombre, categoriaId)) {
             throw new ReglaNegocioException("Ya existe la categoría \"" + nombre + "\" en esta gestión");
         }
         categoria.setNombre(nombre);
@@ -61,7 +59,6 @@ public class CategoriaService {
 
     private Categoria obtener(Long gestionId, Long categoriaId) {
         Gestion gestion = gestionService.obtener(gestionId);
-        return categoriaRepository.findByIdAndGestionId(categoriaId, gestion.getId())
-                .orElseThrow(() -> new RecursoNoEncontradoException("La categoría no existe"));
+        return categoriaRepository.findByIdAndGestionId(categoriaId, gestion.getId()).orElseThrow(() -> new RecursoNoEncontradoException("La categoría no existe"));
     }
 }

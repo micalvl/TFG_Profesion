@@ -19,15 +19,12 @@ public class GastoService {
     private final CategoriaRepository categoriaRepository;
     private final GestionService gestionService;
 
-    public GastoService(GastoRepository gastoRepository,
-                        CategoriaRepository categoriaRepository,
-                        GestionService gestionService) {
+    public GastoService(GastoRepository gastoRepository, CategoriaRepository categoriaRepository, GestionService gestionService) {
         this.gastoRepository = gastoRepository;
         this.categoriaRepository = categoriaRepository;
         this.gestionService = gestionService;
     }
 
-    /** Gastos de una gestión, más recientes primero. Si categoriaId no es null, filtra por ella. */
     public List<Gasto> listar(Long gestionId, Long categoriaId) {
         Gestion gestion = gestionService.obtener(gestionId);
         if (categoriaId == null) {
@@ -38,9 +35,7 @@ public class GastoService {
 
     public Gasto obtener(Long gestionId, Long gastoId) {
         Gestion gestion = gestionService.obtener(gestionId);
-        return gastoRepository.findById(gastoId)
-                .filter(g -> g.getGestion().getId().equals(gestion.getId()))
-                .orElseThrow(() -> new RecursoNoEncontradoException("El gasto no existe"));
+        return gastoRepository.findById(gastoId).filter(g -> g.getGestion().getId().equals(gestion.getId())).orElseThrow(() -> new RecursoNoEncontradoException("El gasto no existe"));
     }
 
     @Transactional
@@ -74,11 +69,9 @@ public class GastoService {
         if (categoriaId == null) {
             return null;
         }
-        return categoriaRepository.findByIdAndGestionId(categoriaId, gestion.getId())
-                .orElseThrow(() -> new ReglaNegocioException("La categoría elegida no pertenece a esta gestión"));
+        return categoriaRepository.findByIdAndGestionId(categoriaId, gestion.getId()).orElseThrow(() -> new ReglaNegocioException("La categoría elegida no pertenece a esta gestión"));
     }
 
-    /** Doble comprobación (además de la del formulario): la cantidad debe ser positiva. */
     private BigDecimal validarCantidad(BigDecimal cantidad) {
         if (cantidad == null || cantidad.signum() <= 0) {
             throw new ReglaNegocioException("La cantidad debe ser mayor que 0");

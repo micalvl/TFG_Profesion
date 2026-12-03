@@ -22,11 +22,7 @@ public class GestionService {
     private final UsuarioService usuarioService;
     private final ResumenService resumenService;
 
-    public GestionService(GestionRepository gestionRepository,
-                          CategoriaRepository categoriaRepository,
-                          GastoRepository gastoRepository,
-                          UsuarioService usuarioService,
-                          ResumenService resumenService) {
+    public GestionService(GestionRepository gestionRepository, CategoriaRepository categoriaRepository, GastoRepository gastoRepository, UsuarioService usuarioService, ResumenService resumenService) {
         this.gestionRepository = gestionRepository;
         this.categoriaRepository = categoriaRepository;
         this.gastoRepository = gastoRepository;
@@ -38,10 +34,8 @@ public class GestionService {
         return gestionRepository.findByUsuarioIdOrderByNombreAsc(usuarioService.usuarioActual().getId());
     }
 
-    /** Devuelve la gestión solo si pertenece al usuario actual; si no, 404. */
     public Gestion obtener(Long id) {
-        return gestionRepository.findByIdAndUsuarioId(id, usuarioService.usuarioActual().getId())
-                .orElseThrow(() -> new RecursoNoEncontradoException("La gestión no existe"));
+        return gestionRepository.findByIdAndUsuarioId(id, usuarioService.usuarioActual().getId()).orElseThrow(() -> new RecursoNoEncontradoException("La gestión no existe"));
     }
 
     @Transactional
@@ -71,7 +65,7 @@ public class GestionService {
         gestion.setNombre(nombre);
         gestion.setLimiteGasto(dto.getLimiteGasto());
         gestion.setAviso(dto.getAviso());
-        return gestion; // al estar dentro de la transacción, JPA guarda los cambios solo
+        return gestion;
     }
 
     /** Borra la gestión junto con sus gastos y categorías. */

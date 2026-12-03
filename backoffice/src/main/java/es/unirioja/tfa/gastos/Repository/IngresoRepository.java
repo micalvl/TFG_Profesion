@@ -14,6 +14,7 @@ public interface IngresoRepository extends JpaRepository<Ingreso, Long> {
 
     Optional<Ingreso> findByIdAndUsuarioId(Long id, Long usuarioId);
 
+    /**Calcula el dinero total ingresado por un usuario**/
     @Query("select coalesce(sum(i.cantidad), 0) from Ingreso i where i.usuario.id = :usuarioId")
     BigDecimal sumarPorUsuario(@Param("usuarioId") Long usuarioId);
 }
